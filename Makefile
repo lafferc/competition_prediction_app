@@ -59,7 +59,7 @@ dev:
 	venv/bin/pip install -r requirements_dev.txt
 	$(MAKE) check_debug
 	venv/bin/python ./manage.py migrate
-	@echo source /venv/bin/activate
+	@echo source venv/bin/activate
 
 
 check_debug:
