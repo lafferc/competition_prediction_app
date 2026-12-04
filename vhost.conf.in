@@ -9,35 +9,34 @@
 
 
 <VirtualHost *:80>
-    ServerName gamlaffo.com
-    ServerAlias www.gamlaffo.com
+    ServerName @SITE@
 
-    WSGIDaemonProcess gamlaffo.com processes=2 threads=8 python-path=/var/www/html/gamlaffo/
-    WSGIProcessGroup gamlaffo.com
+    WSGIDaemonProcess @SITE@ processes=2 threads=8 python-home=@TARGET_DIR@/venv python-path=@TARGET_DIR@ user=@WEBUSER@
+    WSGIProcessGroup @SITE@
 
-    WSGIScriptAlias / /var/www/html/gamlaffo/server/wsgi.py
+    WSGIScriptAlias / @TARGET_DIR@/server/wsgi.py
 
-    Alias /robots.txt /var/www/static/robots.txt
-    Alias /favicon.ico /var/www/static/favicon.ico
+    Alias /robots.txt @TARGET_DIR@/static/robots.txt
+    Alias /favicon.ico @TARGET_DIR@/static/favicon.ico
 
-    Alias /media/ /var/www/media/
-    Alias /static/ /var/www/static/
+    Alias /media/ @MEDIA_DIR@/
+    Alias /static/ @TARGET_DIR@/static/
 
-    <Directory /var/www/static>
+    <Directory @TARGET_DIR@/static/>
           Order deny,allow
           Allow from all
         Require all granted
     Satisfy Any
     </Directory>
 
-    <Directory /var/www/media>
+    <Directory @MEDIA_DIR@>
           Order deny,allow
           Allow from all
         Require all granted
     Satisfy Any
     </Directory>
 
-    <Directory /var/www/html/gamlaffo/>
+    <Directory @TARGET_DIR@/>
        <Files wsgi.py>
           Require all granted
        </Files>
